@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Contact Gain</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1a0033 0%, #0d1b2a 25%, #1a0d2e 50%, #0f2027 75%, #203a43 100%);
+            background-attachment: fixed;
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Login Screen */
+        .login-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .login-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .login-subtitle {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(0, 255, 200, 0.5);
+            box-shadow: 0 0 20px rgba(0, 255, 200, 0.2);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px 24px;
+            background: linear-gradient(135deg, #00ffc8 0%, #00d4ff 100%);
+            color: #0a0e27;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(0, 255, 200, 0.4);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* Admin Dashboard */
+        .admin-dashboard {
+            display: none;
+            padding: 40px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .admin-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+
+        .logout-btn {
+            width: auto;
+            padding: 10px 20px;
+            background: rgba(255, 100, 100, 0.2);
+            border: 1px solid rgba(255, 100, 100, 0.5);
+            color: #ff6464;
+            margin-top: 0;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 100, 100, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .admin-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .admin-section {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Settings Form */
+        .settings-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .settings-form button {
+            margin-top: 20px;
+        }
+
+        /* Registrations Table */
+        .registrations-container {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .registrations-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .registrations-table thead {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .registrations-table th {
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .registrations-table td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .registrations-table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .delete-btn {
+            width: auto;
+            padding: 6px 12px;
+            background: rgba(255, 100, 100, 0.2);
+            border: 1px solid rgba(255, 100, 100, 0.5);
+            color: #ff6464;
+            font-size: 0.8rem;
+            margin: 0;
+            border-radius: 6px;
+        }
+
+        .delete-btn:hover {
+            background: rgba(255, 100, 100, 0.3);
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 16px 20px;
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 500;
+            animation: toastSlide 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            min-width: 300px;
+        }
+
+        @keyframes toastSlide {
+            from {
+                opacity: 0;
+                transform: translateX(400px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .toast.success {
+            border-color: rgba(0, 255, 200, 0.3);
+            color: #00ffc8;
+        }
+
+        .toast.error {
+            border-color: rgba(255, 100, 100, 0.3);
+            color: #ff6464;
+        }
+
+        .toast.info {
+            border-color: rgba(100, 200, 255, 0.3);
+            color: #64c8ff;
+        }
+
+        /* Loading State */
+        .loading {
+            position: relative;
+            color: transparent;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            top: 50%;
+            left: 50%;
+            margin-left: -8px;
+            margin-top: -8px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #00ffc8;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            .admin-content {
+                grid-template-columns: 1fr;
+            }
+
+            .login-container {
+                padding: 40px 30px;
+            }
+
+            .admin-dashboard {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .admin-header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+
+            .logout-btn {
+                width: 100%;
+            }
+
+            .admin-title {
+                font-size: 1.8rem;
+            }
+
+            .registrations-table {
+                font-size: 0.8rem;
+            }
+
+            .registrations-table th,
+            .registrations-table td {
+                padding: 8px;
+            }
+
+            .toast {
+                min-width: 280px;
+            }
+        }
+
+        /* Reduced Motion Support */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div class="login-screen" id="login-screen">
+        <div class="login-container">
+            <h1 class="login-title">Admin Panel</h1>
+            <p class="login-subtitle">Sign in to manage your community</p>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="your@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" id="login-btn">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="admin-dashboard" id="admin-dashboard">
+        <div class="admin-header">
+            <h1 class="admin-title">Admin Dashboard</h1>
+            <button class="logout-btn" id="logout-btn">Logout</button>
+        </div>
+
+        <div class="admin-content">
+            <!-- Settings Section -->
+            <div class="admin-section">
+                <h2 class="section-title">⚙️ Site Settings</h2>
+
+                <form class="settings-form" id="settings-form">
+                    <div class="form-group">
+                        <label for="site-title">Site Title</label>
+                        <input type="text" id="site-title" placeholder="Enter site title" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="whatsapp-link">WhatsApp Invite Link</label>
+                        <input type="url" id="whatsapp-link" placeholder="https://chat.whatsapp.com/..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="target">Target Sign-ups</label>
+                        <input type="number" id="target" placeholder="300" min="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vcf-release-date">VCF Release Date</label>
+                        <input type="datetime-local" id="vcf-release-date" required>
+                    </div>
+
+                    <button type="submit" id="save-settings-btn">Save Settings</button>
+                    <button type="button" id="download-vcf-btn" style="background: linear-gradient(135deg, #00d4ff 0%, #00ffc8 100%); margin-top: 10px;">📥 Download VCF Files</button>
+                </form>
+            </div>
+
+            <!-- Registrations Section -->
+            <div class="admin-section">
+                <h2 class="section-title">👥 Registrations (<span id="registration-count">0</span>)</h2>
+
+                <div class="registrations-container">
+                    <table class="registrations-table" id="registrations-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Registered</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="registrations-tbody">
+                            <tr>
+                                <td colspan="4" class="empty-state">
+                                    <div class="empty-state-icon">📭</div>
+                                    <div>No registrations yet</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Supabase JS Client v2 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        // ============================================================================
+        // SUPABASE CONFIGURATION
+        // ============================================================================
+        // Replace these with your actual Supabase credentials
+        const SUPABASE_URL = 'YOUR_SUPABASE_URL'; // Replace with your Supabase Project URL
+        const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY'; // Replace with your Supabase Anon Key
+
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        let currentUser = null;
+
+        // ============================================================================
+        // UTILITY FUNCTIONS
+        // ============================================================================
+        
+        /**
+         * Format timestamp as relative time (e.g., "2 minutes ago", "1 hour ago")
+         */
+        function formatTimeAgo(timestamp) {
+            const now = new Date();
+            const date = new Date(timestamp);
+            const seconds = Math.floor((now - date) / 1000);
+            
+            if (seconds < 60) return 'just now';
+            if (seconds < 3600) return Math.floor(seconds / 60) + ' min ago';
+            if (seconds < 86400) return Math.floor(seconds / 3600) + ' hr ago';
+            if (seconds < 604800) return Math.floor(seconds / 86400) + ' day ago';
+            return date.toLocaleDateString();
+        }
+        
+        /**
+         * Convert Date object to datetime-local format string
+         */
+        function dateToDatetimeLocal(date) {
+            if (!date) return '';
+            const d = new Date(date);
+            const year = d.getFullYear();
+            const month = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            const hours = String(d.getHours()).padStart(2, '0');
+            const minutes = String(d.getMinutes()).padStart(2, '0');
+            return `${year}-${month}-${day}T${hours}:${minutes}`;
+        }
+        
+        /**
+         * Generate VCF (vCard) content from registration data
+         */
+        function generateVCF(name, phone) {
+            return `BEGIN:VCARD
+VERSION:3.0
+FN:${name}
+TEL:${phone}
+END:VCARD`;
+        }
+        
+        /**
+         * Download single VCF file
+         */
+        function downloadVCF(name, phone) {
+            const vcfContent = generateVCF(name, phone);
+            const blob = new Blob([vcfContent], { type: 'text/vcard' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `${name.replace(/\s+/g, '_')}.vcf`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+        
+        /**
+         * Download all registrations as a ZIP file (or individual VCFs)
+         */
+        async function downloadAllVCFs(registrations) {
+            if (registrations.length === 0) {
+                showToast('No registrations to download', 'error');
+                return;
+            }
+            
+            // For simplicity, we'll download them one by one
+            // In production, you might want to use a library like JSZip to create a ZIP
+            let count = 0;
+            for (const reg of registrations) {
+                downloadVCF(reg.name, reg.phone);
+                count++;
+                // Add small delay between downloads to avoid browser blocking
+                if (count < registrations.length) {
+                    await new Promise(resolve => setTimeout(resolve, 100));
+                }
+            }
+            showToast(`✓ Downloaded ${count} VCF files`, 'success');
+        }
+
+        // ============================================================================
+        // TOAST NOTIFICATION SYSTEM
+        // ============================================================================
+        function showToast(message, type = 'info') {
+            const toastContainer = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            toastContainer.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'toastSlide 0.3s ease reverse';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ============================================================================
+        // AUTHENTICATION FUNCTIONS
+        // ============================================================================
+
+        /**
+         * Check if user is authenticated and has admin role
+         */
+        async function checkAuth() {
+            try {
+                const { data: { session }, error } = await supabase.auth.getSession();
+
+                if (error) throw error;
+
+                if (session) {
+                    currentUser = session.user;
+                    
+                    // Verify admin role
+                    const { data: profile, error: profileError } = await supabase
+                        .from('profiles')
+                        .select('role')
+                        .eq('id', currentUser.id)
+                        .single();
+
+                    if (profileError || profile?.role !== 'admin') {
+                        await supabase.auth.signOut();
+                        showToast('Access denied. Admin role required.', 'error');
+                        showLoginScreen();
+                        return;
+                    }
+
+                    showAdminDashboard();
+                    loadSettings();
+                    loadRegistrations();
+                    subscribeToRegistrations();
+                } else {
+                    showLoginScreen();
+                }
+            } catch (error) {
+                console.error('Auth check error:', error);
+                showLoginScreen();
+            }
+        }
+
+        /**
+         * Show login screen
+         */
+        function showLoginScreen() {
+            document.getElementById('login-screen').style.display = 'flex';
+            document.getElementById('admin-dashboard').style.display = 'none';
+        }
+
+        /**
+         * Show admin dashboard
+         */
+        function showAdminDashboard() {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('admin-dashboard').style.display = 'block';
+        }
+
+        // ============================================================================
+        // LOGIN FORM SUBMISSION
+        // ============================================================================
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+
+            const loginBtn = document.getElementById('login-btn');
+            loginBtn.disabled = true;
+            loginBtn.classList.add('loading');
+
+            try {
+                const { data, error } = await supabase.auth.signInWithPassword({
+                    email,
+                    password
+                });
+
+                if (error) throw error;
+
+                currentUser = data.user;
+
+                // Verify admin role
+                const { data: profile, error: profileError } = await supabase
+                    .from('profiles')
+                    .select('role')
+                    .eq('id', currentUser.id)
+                    .single();
+
+                if (profileError || profile?.role !== 'admin') {
+                    await supabase.auth.signOut();
+                    showToast('Access denied. Admin role required.', 'error');
+                    loginBtn.disabled = false;
+                    loginBtn.classList.remove('loading');
+                    return;
+                }
+
+                showToast('✓ Logged in successfully', 'success');
+                showAdminDashboard();
+                loadSettings();
+                loadRegistrations();
+                subscribeToRegistrations();
+            } catch (error) {
+                console.error('Login error:', error);
+                showToast(error.message || 'Login failed. Please try again.', 'error');
+            } finally {
+                loginBtn.disabled = false;
+                loginBtn.classList.remove('loading');
+            }
+        });
+
+        // ============================================================================
+        // LOGOUT
+        // ============================================================================
+        document.getElementById('logout-btn').addEventListener('click', async () => {
+            try {
+                await supabase.auth.signOut();
+                showToast('Logged out successfully', 'success');
+                showLoginScreen();
+                document.getElementById('login-form').reset();
+            } catch (error) {
+                console.error('Logout error:', error);
+                showToast('Logout failed', 'error');
+            }
+        });
+
+        // ============================================================================
+        // SETTINGS MANAGEMENT
+        // ============================================================================
+
+        /**
+         * Load app settings from database
+         */
+        async function loadSettings() {
+            try {
+                const { data, error } = await supabase
+                    .from('app_settings')
+                    .select('*')
+                    .eq('id', 1)
+                    .single();
+
+                if (error) throw error;
+
+                document.getElementById('site-title').value = data.site_title || '';
+                document.getElementById('whatsapp-link').value = data.whatsapp_link || '';
+                document.getElementById('target').value = data.target || 300;
+                document.getElementById('vcf-release-date').value = dateToDatetimeLocal(data.vcf_release_date) || '';
+            } catch (error) {
+                console.error('Error loading settings:', error);
+                showToast('Failed to load settings', 'error');
+            }
+        }
+
+        /**
+         * Save app settings to database
+         */
+        document.getElementById('settings-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const siteTitle = document.getElementById('site-title').value.trim();
+            const whatsappLink = document.getElementById('whatsapp-link').value.trim();
+            const vcfReleaseDate = document.getElementById('vcf-release-date').value;
+            const target = parseInt(document.getElementById('target').value);
+
+            if (!siteTitle || !whatsappLink || !target || !vcfReleaseDate) {
+                showToast('Please fill in all fields', 'error');
+                return;
+            }
+
+            const saveBtn = document.getElementById('save-settings-btn');
+            saveBtn.disabled = true;
+            saveBtn.classList.add('loading');
+
+            try {
+                const { error } = await supabase
+                    .from('app_settings')
+                    .update({
+                        site_title: siteTitle,
+                        whatsapp_link: whatsappLink,
+                        target: target,
+                        vcf_release_date: new Date(vcfReleaseDate).toISOString(),
+                        updated_at: new Date().toISOString()
+                    })
+                    .eq('id', 1);
+
+                if (error) throw error;
+
+                showToast('✓ Settings saved successfully', 'success');
+            } catch (error) {
+                console.error('Error saving settings:', error);
+                showToast('Failed to save settings', 'error');
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.classList.remove('loading');
+            }
+        });
+
+        // ============================================================================
+        // REGISTRATIONS MANAGEMENT
+        // ============================================================================
+
+        /**
+         * Load all registrations from database
+         */
+        async function loadRegistrations() {
+            try {
+                const { data, error } = await supabase
+                    .from('registrations')
+                    .select('*')
+                    .order('created_at', { ascending: false });
+
+                if (error) throw error;
+
+                displayRegistrations(data || []);
+            } catch (error) {
+                console.error('Error loading registrations:', error);
+                showToast('Failed to load registrations', 'error');
+            }
+        }
+
+        /**
+         * Display registrations in table
+         */
+        function displayRegistrations(registrations) {
+            const tbody = document.getElementById('registrations-tbody');
+            const count = document.getElementById('registration-count');
+
+            count.textContent = registrations.length;
+
+            if (registrations.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="empty-state">
+                            <div class="empty-state-icon">📭</div>
+                            <div>No registrations yet</div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = registrations.map(reg => {
+                const timeAgo = formatTimeAgo(reg.created_at);
+
+                return `
+                    <tr>
+                        <td>${escapeHtml(reg.name)}</td>
+                        <td>${escapeHtml(reg.phone)}</td>
+                        <td>${timeAgo}</td>
+                        <td>
+                            <button class="delete-btn" onclick="deleteRegistration('${reg.id}')">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+            
+            // Store registrations globally for VCF download
+            window.currentRegistrations = registrations;
+        }
+
+        /**
+         * Delete a registration
+         */
+        async function deleteRegistration(id) {
+            if (!confirm('Are you sure you want to delete this registration?')) return;
+
+            try {
+                const { error } = await supabase
+                    .from('registrations')
+                    .delete()
+                    .eq('id', id);
+
+                if (error) throw error;
+
+                showToast('✓ Registration deleted', 'success');
+                loadRegistrations();
+            } catch (error) {
+                console.error('Error deleting registration:', error);
+                showToast('Failed to delete registration', 'error');
+            }
+        }
+
+        /**
+         * Subscribe to real-time registration changes
+         */
+        function subscribeToRegistrations() {
+            supabase
+                .channel('registrations-admin-channel')
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'registrations' }, () => {
+                    loadRegistrations();
+                })
+                .subscribe();
+        }
+
+        // ============================================================================
+        // VCF DOWNLOAD
+        // ============================================================================
+        document.getElementById('download-vcf-btn').addEventListener('click', async () => {
+            if (!window.currentRegistrations || window.currentRegistrations.length === 0) {
+                showToast('No registrations to download', 'error');
+                return;
+            }
+            
+            const btn = document.getElementById('download-vcf-btn');
+            btn.disabled = true;
+            btn.classList.add('loading');
+            
+            try {
+                await downloadAllVCFs(window.currentRegistrations);
+            } catch (error) {
+                console.error('Error downloading VCF files:', error);
+                showToast('Failed to download VCF files', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('loading');
+            }
+        });
+
+        // ============================================================================
+        // UTILITY FUNCTIONS
+        // ============================================================================
+
+        /**
+         * Escape HTML special characters to prevent XSS
+         */
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+
+        // ============================================================================
+        // INITIALIZE ON PAGE LOAD
+        // ============================================================================
+        window.addEventListener('load', () => {
+            checkAuth();
+        });
+    </script>
+</body>
+</html>

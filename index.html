@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Gain - Join Our Community</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1a0033 0%, #0d1b2a 25%, #1a0d2e 50%, #0f2027 75%, #203a43 100%);
+            background-attachment: fixed;
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated gradient background */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(138, 43, 226, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(0, 255, 200, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            min-height: 500px;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            color: #ffffff;
+            margin-bottom: 20px;
+            text-shadow: 0 10px 40px rgba(138, 43, 226, 0.3);
+            letter-spacing: -2px;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(0.875rem, 2vw, 1.125rem);
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+            margin-bottom: 40px;
+            max-width: 400px;
+        }
+
+        .hero-right {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 40px;
+        }
+
+        .hero-subtitle-right {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: rgba(0, 255, 200, 0.8);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        /* Form Container */
+        .form-container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .form-container:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 25px 80px rgba(138, 43, 226, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(0, 255, 200, 0.5);
+            box-shadow: 0 0 20px rgba(0, 255, 200, 0.2);
+        }
+
+        .phone-input-group {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 10px;
+        }
+
+        .phone-input-group select {
+            width: 100%;
+        }
+
+        .phone-input-group input {
+            width: 100%;
+        }
+
+        /* Progress Bar */
+        .progress-section {
+            margin-bottom: 30px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00ffc8 0%, #00d4ff 100%);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 0 20px rgba(0, 255, 200, 0.6);
+        }
+
+        /* Buttons */
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 14px 24px;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #00ffc8 0%, #00d4ff 100%);
+            color: #0a0e27;
+            box-shadow: 0 10px 30px rgba(0, 255, 200, 0.3);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(0, 255, 200, 0.4);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+            color: #ffffff;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-whatsapp:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* Visitor Counter */
+        .visitor-counter {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            padding: 12px 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: rgba(0, 255, 200, 0.9);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .visitor-dot {
+            width: 8px;
+            height: 8px;
+            background: #00ffc8;
+            border-radius: 50%;
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 16px 20px;
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 500;
+            animation: toastSlide 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            min-width: 300px;
+        }
+
+        @keyframes toastSlide {
+            from {
+                opacity: 0;
+                transform: translateX(400px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .toast.success {
+            border-color: rgba(0, 255, 200, 0.3);
+            color: #00ffc8;
+        }
+
+        .toast.error {
+            border-color: rgba(255, 100, 100, 0.3);
+            color: #ff6464;
+        }
+
+        .toast.info {
+            border-color: rgba(100, 200, 255, 0.3);
+            color: #64c8ff;
+        }
+
+        /* Admin Link */
+        .admin-link {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.3);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .admin-link:hover {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .hero-left {
+                min-height: auto;
+                justify-content: flex-start;
+            }
+
+            .hero-right {
+                justify-content: flex-start;
+            }
+
+            .form-container {
+                padding: 30px 20px;
+            }
+
+            .button-group {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+                margin-bottom: 15px;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+                margin-bottom: 30px;
+            }
+
+            .visitor-counter {
+                bottom: 15px;
+                right: 15px;
+                font-size: 0.8rem;
+                padding: 10px 16px;
+            }
+
+            .admin-link {
+                bottom: 15px;
+                left: 15px;
+            }
+
+            .toast {
+                min-width: 280px;
+            }
+        }
+
+        /* Loading State */
+        .loading {
+            position: relative;
+            color: transparent;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            top: 50%;
+            left: 50%;
+            margin-left: -8px;
+            margin-top: -8px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #00ffc8;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Reduced Motion Support */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <div class="hero-left">
+                <h1 class="hero-title">Join Our Growing Community</h1>
+                <p class="hero-subtitle">Be part of something extraordinary. Connect with thousands of like-minded individuals in our exclusive WhatsApp group.</p>
+            </div>
+
+            <div class="hero-right">
+                <div class="hero-subtitle-right">📊 Community Growth</div>
+                
+                <!-- VCF Release Countdown -->
+                <div id="vcf-countdown-section" style="display: none; background: rgba(0, 255, 200, 0.1); border: 1px solid rgba(0, 255, 200, 0.3); border-radius: 10px; padding: 15px; margin-bottom: 20px; text-align: center;">
+                    <div style="font-size: 0.75rem; color: rgba(0, 255, 200, 0.7); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">📱 VCF Download Coming</div>
+                    <div id="vcf-countdown" style="font-size: 1.25rem; font-weight: 700; color: #00ffc8;">Loading...</div>
+                </div>
+
+                <div class="form-container">
+                    <div class="progress-section">
+                        <div class="progress-label">
+                            <span>Members Joined</span>
+                            <span><span id="current-count">0</span> / <span id="target-count">300</span></span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <form id="registration-form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <div class="phone-input-group">
+                                <select id="country-code" name="country-code" required>
+                                    <option value="+1">🇺🇸 +1</option>
+                                    <option value="+44">🇬🇧 +44</option>
+                                    <option value="+91">🇮🇳 +91</option>
+                                    <option value="+86">🇨🇳 +86</option>
+                                    <option value="+81">🇯🇵 +81</option>
+                                    <option value="+33">🇫🇷 +33</option>
+                                    <option value="+49">🇩🇪 +49</option>
+                                    <option value="+39">🇮🇹 +39</option>
+                                    <option value="+34">🇪🇸 +34</option>
+                                    <option value="+61">🇦🇺 +61</option>
+                                    <option value="+55">🇧🇷 +55</option>
+                                    <option value="+27">🇿🇦 +27</option>
+                                    <option value="+234">🇳🇬 +234</option>
+                                    <option value="+60">🇲🇾 +60</option>
+                                    <option value="+65">🇸🇬 +65</option>
+                                    <option value="+66">🇹🇭 +66</option>
+                                    <option value="+62">🇮🇩 +62</option>
+                                    <option value="+63">🇵🇭 +63</option>
+                                    <option value="+82">🇰🇷 +82</option>
+                                    <option value="+84">🇻🇳 +84</option>
+                                </select>
+                                <input type="tel" id="phone" name="phone" placeholder="10-digit number" required>
+                            </div>
+                        </div>
+
+                        <div class="button-group">
+                            <button type="submit" class="btn-submit">Register Now</button>
+                            <button type="button" class="btn-whatsapp" id="whatsapp-btn">Join WhatsApp</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="visitor-counter">
+        <div class="visitor-dot"></div>
+        <span id="visitor-count">0</span> Visitors
+    </div>
+
+    <a href="admin.html" class="admin-link">Admin</a>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Supabase JS Client v2 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        // ============================================================================
+        // SUPABASE CONFIGURATION
+        // ============================================================================
+        // Replace these with your actual Supabase credentials
+        const SUPABASE_URL = 'YOUR_SUPABASE_URL'; // Replace with your Supabase Project URL
+        const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY'; // Replace with your Supabase Anon Key
+
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // ============================================================================
+        // UTILITY FUNCTIONS
+        // ============================================================================
+        
+        /**
+         * Format timestamp as relative time (e.g., "2 minutes ago", "1 hour ago")
+         */
+        function formatTimeAgo(timestamp) {
+            const now = new Date();
+            const date = new Date(timestamp);
+            const seconds = Math.floor((now - date) / 1000);
+            
+            if (seconds < 60) return 'just now';
+            if (seconds < 3600) return Math.floor(seconds / 60) + ' min ago';
+            if (seconds < 86400) return Math.floor(seconds / 3600) + ' hr ago';
+            if (seconds < 604800) return Math.floor(seconds / 86400) + ' day ago';
+            return date.toLocaleDateString();
+        }
+        
+        /**
+         * Format countdown timer (e.g., "5 days, 3 hours, 45 minutes")
+         */
+        function formatCountdown(targetDate) {
+            const now = new Date();
+            const target = new Date(targetDate);
+            const diff = target - now;
+            
+            if (diff <= 0) return 'Available Now!';
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            
+            if (days > 0) return `${days}d ${hours}h ${minutes}m`;
+            if (hours > 0) return `${hours}h ${minutes}m`;
+            return `${minutes}m`;
+        }
+
+        // ============================================================================
+        // TOAST NOTIFICATION SYSTEM
+        // ============================================================================
+        function showToast(message, type = 'info') {
+            const toastContainer = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            toastContainer.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'toastSlide 0.3s ease reverse';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ============================================================================
+        // VISITOR COUNTER INITIALIZATION
+        // ============================================================================
+        async function initializeVisitorCounter() {
+            try {
+                // Call RPC function to increment visitor count atomically
+                const { data, error } = await supabase.rpc('increment_visitor_count');
+
+                if (error) throw error;
+
+                document.getElementById('visitor-count').textContent = data;
+
+                // Subscribe to real-time updates on visits table
+                supabase
+                    .channel('visits-channel')
+                    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'visits' }, (payload) => {
+                        document.getElementById('visitor-count').textContent = payload.new.count;
+                    })
+                    .subscribe();
+            } catch (error) {
+                console.error('Error initializing visitor counter:', error);
+            }
+        }
+
+        // ============================================================================
+        // LOAD APP SETTINGS
+        // ============================================================================
+        async function loadAppSettings() {
+            try {
+                const { data, error } = await supabase
+                    .from('app_settings')
+                    .select('*')
+                    .eq('id', 1)
+                    .single();
+
+                if (error) throw error;
+
+                // Update target count
+                document.getElementById('target-count').textContent = data.target || 300;
+
+                // Update WhatsApp button link
+                const whatsappBtn = document.getElementById('whatsapp-btn');
+                whatsappBtn.onclick = () => window.open(data.whatsapp_link, '_blank');
+
+                // Update page title
+                document.title = data.site_title || 'Contact Gain - Join Our Community';
+                
+                // Update VCF release date countdown
+                if (data.vcf_release_date) {
+                    updateVCFCountdown(data.vcf_release_date);
+                    // Update countdown every second
+                    setInterval(() => updateVCFCountdown(data.vcf_release_date), 1000);
+                }
+
+                return data;
+            } catch (error) {
+                console.error('Error loading app settings:', error);
+                return null;
+            }
+        }
+
+        /**
+         * Update VCF release date countdown
+         */
+        function updateVCFCountdown(releaseDate) {
+            const countdownText = formatCountdown(releaseDate);
+            const now = new Date();
+            const target = new Date(releaseDate);
+            
+            document.getElementById('vcf-countdown').textContent = countdownText;
+            
+            // Show section only if release date is in the future
+            if (target > now) {
+                document.getElementById('vcf-countdown-section').style.display = 'block';
+            } else {
+                document.getElementById('vcf-countdown-section').style.display = 'none';
+            }
+        }
+
+        // ============================================================================
+        // UPDATE PROGRESS BAR
+        // ============================================================================
+        async function updateProgressBar() {
+            try {
+                // Call RPC function to safely get registration count
+                const { data: count, error } = await supabase.rpc('get_registration_count');
+
+                if (error) throw error;
+
+                const targetCount = parseInt(document.getElementById('target-count').textContent) || 300;
+                const percentage = (count / targetCount) * 100;
+
+                document.getElementById('current-count').textContent = count;
+                document.getElementById('progress-fill').style.width = Math.min(percentage, 100) + '%';
+            } catch (error) {
+                console.error('Error updating progress bar:', error);
+            }
+        }
+
+        // ============================================================================
+        // SUBSCRIBE TO REGISTRATION CHANGES
+        // ============================================================================
+        function subscribeToRegistrations() {
+            supabase
+                .channel('registrations-channel')
+                .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'registrations' }, () => {
+                    updateProgressBar();
+                })
+                .subscribe();
+        }
+
+        // ============================================================================
+        // FORM SUBMISSION
+        // ============================================================================
+        document.getElementById('registration-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const countryCode = document.getElementById('country-code').value;
+            const phone = document.getElementById('phone').value.trim();
+            const fullPhone = countryCode + phone;
+
+            // Validation
+            if (!name || name.length < 2) {
+                showToast('Please enter a valid name', 'error');
+                return;
+            }
+
+            if (!phone || phone.length < 5) {
+                showToast('Please enter a valid phone number', 'error');
+                return;
+            }
+
+            const submitBtn = document.querySelector('.btn-submit');
+            submitBtn.disabled = true;
+            submitBtn.classList.add('loading');
+
+            try {
+                // Check for duplicate phone number using RPC function
+                const { data: phoneExists, error: checkError } = await supabase.rpc('check_phone_exists', {
+                    phone_number: fullPhone
+                });
+
+                if (checkError) throw checkError;
+
+                if (phoneExists) {
+                    showToast('This phone number is already registered', 'error');
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('loading');
+                    return;
+                }
+
+                // Insert registration
+                const { error: insertError } = await supabase
+                    .from('registrations')
+                    .insert([{ name, phone: fullPhone }]);
+
+                if (insertError) {
+                    if (insertError.code === '23505') {
+                        showToast('This phone number is already registered', 'error');
+                    } else {
+                        throw insertError;
+                    }
+                } else {
+                    showToast('✓ Registration successful! Welcome to our community.', 'success');
+                    document.getElementById('registration-form').reset();
+                    await updateProgressBar();
+                }
+            } catch (error) {
+                console.error('Registration error:', error);
+                showToast('An error occurred. Please try again.', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('loading');
+            }
+        });
+
+        // ============================================================================
+        // INITIALIZE ON PAGE LOAD
+        // ============================================================================
+        window.addEventListener('load', async () => {
+            await loadAppSettings();
+            await initializeVisitorCounter();
+            await updateProgressBar();
+            subscribeToRegistrations();
+        });
+    </script>
+</body>
+</html>
